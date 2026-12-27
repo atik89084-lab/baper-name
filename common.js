@@ -274,7 +274,6 @@ function spawnShatter(cx, cy) {
     });
   }
 }
-
 function updateAndDrawParticles(ctx, dt) {
   for (let i = commonParticles.length - 1; i >= 0; i--) {
     const pt = commonParticles[i];
@@ -446,7 +445,6 @@ function showRewardedAd(onRewardEarned) {
     `;
     document.body.appendChild(adOverlay);
   }
-
   let timeLeft = AD_WAIT_SECONDS;
   adOverlay.style.display = 'flex';
   adOverlay.innerHTML = `
@@ -836,8 +834,8 @@ window.GameCommon = {
     }
   });
 
-  // ২. ডোমেইন লক (লাইভ করার সময় তোমার আসল ডোমেইন যোগ করো)
-  const ALLOWED_HOSTS = ['localhost', '127.0.0.1', ''];
+  // ২. ডোমেইন লক (Vercel ও লোকাল হোস্ট অনুমোদিত)
+  const ALLOWED_HOSTS = ['baper-name.vercel.app', 'localhost', '127.0.0.1', ''];
   const currentHost = window.location.hostname;
   const isAllowedHost = ALLOWED_HOSTS.some(
     (h) => h === '' ? currentHost === '' : currentHost === h || currentHost.endsWith('.' + h)
