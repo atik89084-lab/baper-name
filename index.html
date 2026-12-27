@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>বাঁচলে বাপের নাম! — বাংলা ট্র্যাপ গেম | Free Online Funny Trap Game</title>
+  <meta name="description" content="বাঁচলে বাপের নাম! হলো একটি দারুণ মজার বাংলা ট্র্যাপ গেম। আপাতত ১০টি ক্রিটিকাল লেভেল ও সামনে আরও নতুন লেভেল আপডেটসহ অদৃশ্য ফাঁদ, ক্রাশার, লেজার, পালাতে থাকা দরজা ও মজার বাংলা কমেডি ভয়েস নিয়ে ফ্রি খেলুন মোবাইল ও পিসিতে!" />
+  <meta name="keywords" content="বাঁচলে বাপের নাম, বাংলা ট্র্যাপ গেম, বাংলা গেম, মজার গেম, ফ্রি অনলাইন গেম, মোবাইল গেম বাংলাদেশ, কঠিন গেম, ধোঁকাবাজ গেম, কমেডি গেম, নতুন বাংলা গেম, Bachle Baper Nam, Bangla Trap Game, Bengali Funny Game, Level Devil Bangla, Free Browser Game Bangladesh, Online HTML5 Trap Game, Troll Platformer Game, Hard Trap Game, Play Free Game Online, আতিক গেম" />
+  <meta name="author" content="মোহাম্মদ আতিক রহমান (Md Atik Rahman)" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="language" content="Bengali" />
+  <meta name="theme-color" content="#12131a" />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="বাঁচলে বাপের নাম!" />
+  <meta property="og:title" content="বাঁচলে বাপের নাম! — হিম্মত থাকলে পার হয়ে দেখা! (আরও লেভেল আসছে)" />
+  <meta property="og:description" content="মরলেই শুনতে হবে মজার বাংলা খোঁচা! আপাতত ১০টি ক্রিটিকাল লেভেল—সামনে আসছে আরও নতুন ফাঁদের লেভেল! অদৃশ্য মেঝে, পালাতে থাকা দরজা, ক্রাশার আর লেজার পেরিয়ে খেলুন ফ্রি বাংলা ট্র্যাপ গেম।" />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:locale" content="bn_BD" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="বাঁচলে বাপের নাম! — বাংলা ট্র্যাপ গেম" />
+  <meta name="twitter:description" content="আপাতত ১০টি ক্রিটিকাল লেভেল (আরও নতুন লেভেল আসছে) ও মজার বাংলা কমেডি ভয়েসসহ ফ্রি ট্র্যাপ গেম! হিম্মত থাকলে পার হয়ে দেখা!" />
+  <meta name="twitter:image" content="logo.png" />
+
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "বাঁচলে বাপের নাম!",
+    "alternateName": "Bachle Baper Nam - Bangla Trap Game",
+    "description": "আপাতত ১০টি ক্রিটিকাল লেভেল ও নিয়মিত নতুন লেভেল আপডেটসহ অদৃশ্য ফাঁদ, ক্রাশার, লেজার ও মজার বাংলা কমেডি ভয়েসের ফ্রি অনলাইন ট্র্যাপ গেম।",
+    "genre": ["Platformer", "Trap Game", "Comedy", "Arcade"],
+    "inLanguage": "bn",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser, Android, iOS, Windows",
+    "author": {
+      "@type": "Person",
+      "name": "মোহাম্মদ আতিক রহমান"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BDT"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #23273d 0%, #12131a 68%, #0a0b10 100%);
+      font-family: 'Hind Siliguri', sans-serif;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-box {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: splashPop 0.85s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+    }
+
+    .splash-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 3.5px solid transparent;
+      border-top-color: #ffd000;
+      border-right-color: #ff3b47;
+      animation: splashSpin 1.4s linear infinite;
+    }
+
+    .splash-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 208, 0, 0.38), rgba(255, 59, 71, 0.16) 60%, transparent 75%);
+      filter: blur(14px);
+      animation: splashPulse 1.6s ease-in-out infinite;
+    }
+
+    .splash-logo-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 208, 0, 0.45);
+      position: relative;
+      z-index: 2;
+      background: #000;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.65));
+      animation: splashFloat 1.8s ease-in-out infinite;
+    }
+
+    .splash-logo-fallback {
+      display: none;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2b3048, #191c2b);
+      border: 3px solid #ffd000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+      color: #ffd000;
+      font-size: 40px;
+      animation: splashFloat 1.8s ease-in-out infinite;
+    }
+
+    .splash-logo-fallback small {
+      font-size: 11px;
+      color: #f8fafc;
+      margin-top: -2px;
+      font-weight: 700;
+    }
+
+    .splash-title {
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 700;
+      color: #ffd000;
+      text-shadow: 0 0 18px rgba(255, 208, 0, 0.45), 0 4px 0 #7a5200;
+      letter-spacing: 0.4px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: splashSlideUp 0.55s ease 0.35s forwards;
+    }
+
+    .splash-sub {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: splashSlideUp 0.55s ease 0.55s forwards;
+    }
+
+    .splash-bar-wrap {
+      width: min(220px, 68vw);
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 208, 0, 0.35);
+    }
+
+    .splash-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff3b47 0%, #ffd000 60%, #fff3a1 100%);
+      animation: splashLoad 1.75s cubic-bezier(0.3, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes splashPop {
+      0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes splashSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    @keyframes splashSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes splashLoad {
+      0% { width: 0%; }
+      45% { width: 58%; }
+      100% { width: 100%; }
+    }
+
+    .fullscreen-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 40;
+      background: rgba(27, 29, 40, 0.9);
+      border: 1.5px solid rgba(255, 208, 0, 0.45);
+      color: #ffd000;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+   
+    .rank-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 208, 0, 0.14);
+      border: 1px solid rgba(255, 208, 0, 0.4);
+      color: #ffd000;
+    }
+
+   
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 8px;
+    }
+
+    .legal-btn {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: #1f2232;
+      border: 1px solid #343952;
+      border-radius: 8px;
+      padding: 5px 10px;
+      transition: all 0.15s ease;
+    }
+
+    .legal-btn:hover,
+    .legal-btn:active {
+      color: #181920;
+      background: #ffd000;
+      border-color: #ffd000;
+    }
+
+   
+    #resetModal .modal-box {
+      border: 2px solid #ff3b47;
+      box-shadow: 0 20px 55px rgba(255, 59, 71, 0.25);
+      text-align: center;
+    }
+
+    .reset-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(255, 59, 71, 0.14);
+      border: 2px solid rgba(255, 59, 71, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .reset-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffd000;
+      margin-bottom: 6px;
+    }
+
+    .reset-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .reset-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .reset-actions button {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-cancel {
+      background: #252838;
+      color: #f8fafc;
+      border: 1px solid #3c4159 !important;
+    }
+
+    .btn-reset-confirm {
+      background: linear-gradient(180deg, #ff545f 0%, #dc2626 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #7f1d1d;
+    }
+
+    .reset-actions button:active {
+      transform: translateY(2px);
+    }
+  </style>
+</head>
+<body>
+ 
+  <button type="button" class="fullscreen-btn" id="fsBtn" title="ফুলস্ক্রিন">⛶ ফুলস্ক্রিন</button>
+
+  
+  <div id="splashScreen" aria-label="গেম লোড হচ্ছে">
+    <div class="splash-logo-box">
+      <div class="splash-glow"></div>
+      <div class="splash-ring"></div>
+      <img
+        src="logo.png"
+        alt="বাঁচলে বাপের নাম! লোগো"
+        class="splash-logo-img"
+        onerror="this.style.display='none'; document.getElementById('splashLogoFallback').style.display='flex';"
+      />
+      <div id="splashLogoFallback" class="splash-logo-fallback">
+        <span>⚠️</span>
+        <small>ট্র্যাপ গেম</small>
+      </div>
+    </div>
+    <div class="splash-title">বাঁচলে বাপের নাম!</div>
+    <div class="splash-sub">ফাঁদের দুনিয়া তৈরি হচ্ছে...</div>
+    <div class="splash-bar-wrap">
+      <div class="splash-bar-fill"></div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <div class="app-inner">
+      <header class="header">
+        <div class="logo-wrap">
+          <img
+            src="logo.png"
+            alt="বাঁচলে বাপের নাম!"
+            class="logo-img"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+          />
+          <div id="logoFallback" class="logo-fallback">
+            <span>⚠️</span>
+            <small>ট্র্যাপ গেম</small>
+          </div>
+        </div>
+        <h1 class="game-title">বাঁচলে বাপের নাম!</h1>
+        <p class="tagline">হিম্মত থাকলে পার হয়ে দেখা!</p>
+        <div class="rank-badge" id="rankBadge">🎮 নতুন শিকার</div>
+      </header>
+
+    
+      <section class="stats-bar" aria-label="প্লেয়ারের পরিসংখ্যান">
+        <div class="stat-item">
+          <span class="stat-label">মোট মৃত্যু</span>
+          <span class="stat-value deaths" id="deathCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">লেভেল পার</span>
+          <span class="stat-value levels" id="completedCount">0 / 10</span>
+        </div>
+        <button class="btn-reset-mini" id="resetBtn" title="সব ডেটা রিসেট করুন">
+          🔄<br />রিসেট
+        </button>
+      </section>
+
+    
+      <section class="actions">
+        <button class="btn btn-play" id="playBtn">
+          ▶️ খেলা শুরু করো
+        </button>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="levelSelectBtn">
+            🗺️ লেভেল সিলেক্ট
+          </button>
+          <button class="btn btn-secondary" id="rulesBtn">
+            📜 খেলার নিয়ম
+          </button>
+        </div>
+
+        <div class="toggle-grid">
+          <button class="toggle-btn active" id="voiceToggle">
+            <span>🎙️ বাংলা ভয়েস</span>
+            <span class="pill" id="voiceStatus">ON</span>
+          </button>
+          <button class="toggle-btn active" id="soundToggle">
+            <span>🔊 সাউন্ড</span>
+            <span class="pill" id="soundStatus">ON</span>
+          </button>
+        </div>
+      </section>
+
+    
+      <footer class="footer">
+        <div class="share-row">
+          <button class="btn-share wa" id="waShareBtn">📲 WhatsApp-এ শেয়ার</button>
+          <button class="btn-share" id="copyLinkBtn">🔗 লিংক কপি</button>
+        </div>
+
+        <nav class="legal-links" aria-label="তথ্য ও নীতিমালা">
+          <a href="about.html" class="legal-btn">ℹ️ About</a>
+          <a href="privacy.html" class="legal-btn">🔒 Privacy</a>
+          <a href="terms.html" class="legal-btn">📄 Terms</a>
+          <a href="contact.html" class="legal-btn">📩 Contact</a>
+        </nav>
+
+        <p class="credit">© ২০২৬ বাঁচলে বাপের নাম! — নির্মাণে: মোহাম্মদ আতিক রহমান</p>
+      </footer>
+    </div>
+  </main>
+
+ 
+  <div class="modal-overlay" id="levelModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>🗺️ লেভেল সিলেক্ট</h2>
+        <button class="btn-close" data-close="levelModal">✕</button>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+      <p style="font-size:12px; color:#94a3b8; text-align:center;">
+        আগের লেভেল পার করলেই পরের তালা খুলে যাবে! আপাতত কয়েকটি লেভেল আছে—সামনে আরও নতুন লেভেল আসছে!
+      </p>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="rulesModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>📜 খেলার নিয়ম</h2>
+        <button class="btn-close" data-close="rulesModal">✕</button>
+      </div>
+      <ul class="rules-list">
+        <li>🏃‍♂️ <strong>চলাচল:</strong> বামে-ডানে সরে আর লাফ দিয়ে সব ফাঁদ এড়িয়ে যাও।</li>
+        <li>🚪 <strong>লক্ষ্য:</strong> যেকোনোভাবে শেষের দরজায় পৌঁছাও—সাবধান, দরজাও পালাতে পারে!</li>
+        <li>⚠️ <strong>ধোঁকা:</strong> যা দেখছো তা সব সময় সত্যি না! অদৃশ্য মেঝে ও নকল চেকপয়েন্ট থেকে সাবধান।</li>
+        <li>🎙️ <strong>কমেডি ভয়েস:</strong> মরলেই শুনতে হবে মজার বাংলা খোঁচা!</li>
+      </ul>
+      <button class="btn btn-play" style="font-size:16px; padding:12px;" data-close="rulesModal">
+        বুঝেছি, চলো খেলি!
+      </button>
+    </div>
+  </div>
+
+ 
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal-box">
+      <div class="reset-icon">⚠️</div>
+      <h2 class="reset-title">সব ডেটা রিসেট করবে?</h2>
+      <p class="reset-desc">
+        সব লেভেল ও মৃত্যুর হিসাব মুছে নতুন করে শুরু হবে! তুমি কি নিশ্চিত?
+      </p>
+      <div class="reset-actions">
+        <button type="button" class="btn-reset-cancel" id="cancelResetBtn">না, থাক</button>
+        <button type="button" class="btn-reset-confirm" id="confirmResetBtn">হ্যাঁ, রিসেট করো</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="toast" id="toast"></div>
+
+
+  <script>
+    (function () {
+      const splash = document.getElementById('splashScreen');
+      if (!splash) return;
+      const hideSplash = () => {
+        setTimeout(() => {
+          splash.classList.add('hide');
+          setTimeout(() => splash.remove(), 600);
+        }, 1800);
+      };
+      if (document.readyState === 'complete') {
+        hideSplash();
+      } else {
+        window.addEventListener('load', hideSplash, { once: true });
+      }
+    })();
+  </script>
+
+  <script src="app.js"></script>
+
+  
+  <script>
+    (function () {
+      const resetBtn = document.getElementById('resetBtn');
+      const resetModal = document.getElementById('resetModal');
+      const cancelBtn = document.getElementById('cancelResetBtn');
+      const confirmBtn = document.getElementById('confirmResetBtn');
+      if (!resetBtn || !resetModal || !cancelBtn || !confirmBtn) return;
+
+      let bypassCustom = false;
+
+      resetBtn.addEventListener('click', function (e) {
+        if (bypassCustom) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        resetModal.classList.add('show');
+        resetModal.style.display = 'flex';
+      }, true);
+
+      function closeResetModal() {
+        resetModal.classList.remove('show');
+        resetModal.style.display = '';
+      }
+
+      cancelBtn.addEventListener('click', closeResetModal);
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) closeResetModal();
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        closeResetModal();
+        const origConfirm = window.confirm;
+        window.confirm = () => true;
+        bypassCustom = true;
+        resetBtn.click();
+        bypassCustom = false;
+        window.confirm = origConfirm;
+      });
+    })();
+
+    (function () {
+      const rankEl = document.getElementById('rankBadge');
+      if (!rankEl) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem('bachle_baper_nam_save_v1') || '{}');
+        const deaths = Number(saved.totalDeaths) || 0;
+        const done = Array.isArray(saved.completedLevels) ? saved.completedLevels.length : 0;
+        let label = '🎮 নতুন শিকার';
+        if (done >= 10) label = '👑 ট্র্যাপের রাজা!';
+        else if (deaths === 0) label = '🎮 নতুন শিকার';
+        else if (deaths <= 5) label = '⚡ সাবধানী প্লেয়ার';
+        else if (deaths <= 15) label = '😅 ফাঁদে পা দেওয়া ওস্তাদ';
+        else if (deaths <= 35) label = '💀 ফাঁদ খোঁজার মেশিন';
+        else label = '🔥 অমর শহীদ লেজেন্ড';
+        rankEl.textContent = label;
+      } catch (e) {}
+    })();
+
+    (function () {
+      const fsBtn = document.getElementById('fsBtn');
+      if (!fsBtn) return;
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+          fsBtn.textContent = '✕ বের হও';
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+          fsBtn.textContent = '⛶ ফুলস্ক্রিন';
+        }
+      });
+    })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

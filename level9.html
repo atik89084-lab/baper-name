@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>লেভেল ৯ — বাঁচলে বাপের নাম!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #12131a;
+      --panel-bg: #1b1d28;
+      --yellow: #ffd000;
+      --red: #ff3b47;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.16), transparent 50%);
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--panel-bg);
+      border: 2px solid #2e3244;
+      border-radius: 14px;
+      padding: 7px 10px;
+      flex-shrink: 0;
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      background: rgba(255, 208, 0, 0.16);
+      border: 1px solid rgba(255, 208, 0, 0.45);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .badge.lives {
+      background: rgba(255, 59, 71, 0.14);
+      border-color: rgba(255, 59, 71, 0.4);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .badge.death {
+      background: rgba(255, 59, 71, 0.16);
+      border-color: rgba(255, 59, 71, 0.45);
+      color: #ff7a82;
+    }
+
+    .icon-btn {
+      background: #252838;
+      border: 1px solid #3a3f57;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .game-wrap {
+      width: 100%;
+      max-width: 760px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+      position: relative;
+      min-height: 0;
+    }
+
+    canvas {
+      width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: #161925;
+      border: 3px solid var(--yellow);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    .shake {
+      animation: shakeAnim 0.28s linear;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-7px, 4px); }
+      40% { transform: translate(7px, -4px); }
+      60% { transform: translate(-5px, -3px); }
+      80% { transform: translate(5px, 3px); }
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 2px 10px;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .dpad {
+      display: flex;
+      gap: 14px;
+    }
+
+    .ctrl-btn {
+      width: 74px;
+      height: 68px;
+      border-radius: 16px;
+      border: 2px solid #424864;
+      background: linear-gradient(180deg, #2b3044 0%, #1c1f2c 100%);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      box-shadow: 0 5px 0 #10121a;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #10121a;
+      background: var(--yellow);
+      color: #181920;
+      border-color: #fff3a1;
+    }
+
+    .ctrl-btn.jump {
+      width: 88px;
+      height: 68px;
+      background: linear-gradient(180deg, #ffe033 0%, #e0a300 100%);
+      color: #181920;
+      border-color: #fff3a1;
+      box-shadow: 0 5px 0 #8a5e00;
+    }
+
+    .ctrl-btn.jump.active {
+      box-shadow: 0 2px 0 #8a5e00;
+      background: #ffea70;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #1b1e2b;
+      border: 3px solid var(--green);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal h2 {
+      font-size: 26px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 16px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .m-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .m-btn.next {
+      background: linear-gradient(180deg, #ffe033, #f5b700);
+      color: #181920;
+      box-shadow: 0 4px 0 #9c6f00;
+    }
+
+    .m-btn.sub {
+      background: #252838;
+      color: #fff;
+      border: 1px solid #3c4159;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="icon-btn" id="homeBtn">🏠</button>
+      <span class="badge">লেভেল ৯:</span>
+    </div>
+    <div class="top-right">
+      <span class="badge lives" id="livesBadge">❤️❤️❤️❤️❤️</span>
+      <span class="badge death" id="deathBadge">💀 ০</span>
+      <button class="icon-btn" id="restartBtn">🔄</button>
+    </div>
+  </header>
+
+  <main class="game-wrap">
+    <canvas id="gameCanvas" width="800" height="450"></canvas>
+  </main>
+
+  <section class="controls" aria-label="গেম কন্ট্রোল">
+    <div class="dpad">
+      <button class="ctrl-btn" id="btnLeft" type="button">◀</button>
+      <button class="ctrl-btn" id="btnRight" type="button">▶</button>
+    </div>
+    <button class="ctrl-btn jump" id="btnJump" type="button">▲</button>
+  </section>
+
+  <div class="overlay" id="winModal">
+    <div class="modal">
+      <h2>🎉 লেভেল ৯ পার!</h2>
+      <p id="winMsg">দারুণ ভাই! লাল-নীল চালাকি বুঝে শেষ লেভেলে পৌঁছে গেলে!</p>
+      <div class="modal-actions">
+        <button class="m-btn next" id="nextBtn">▶️ ফাইনাল লেভেল (লেভেল ১০)</button>
+        <button class="m-btn sub" id="replayBtn">🔄 আবার খেলো</button>
+        <button class="m-btn sub" id="winHomeBtn">🏠 হোম পেজ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="level9.js"></script>
+</body>
+</html>
